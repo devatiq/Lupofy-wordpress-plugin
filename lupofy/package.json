@@ -1,0 +1,14 @@
+{
+	"name": "lupofy-wordpress-plugin",
+	"version": "1.0.0",
+	"description": "Lupofy: Branded Short Links and QR Codes WordPress plugin",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build editor=src/editor/index.js --output-path=assets/build && php bin/protect-asset.php",
+		"start": "wp-scripts start editor=src/editor/index.js --output-path=assets/build",
+		"zip": "bash bin/build-zip.sh"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.15.0"
+	}
+}
