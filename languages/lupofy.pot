@@ -9,28 +9,33 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T05:07:43+00:00\n"
+"POT-Creation-Date: 2026-12-21T07:04:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lupofy\n"
 
 #. Plugin Name of the plugin
+#: lupofy.php
 msgid "Lupofy: Branded Short Links and QR Codes"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: lupofy.php
 msgid "https://github.com/devatiq/Lupofy-wordpress-plugin"
 msgstr ""
 
 #. Description of the plugin
+#: lupofy.php
 msgid "Create branded short links on your own domain for every post, track clicks in WordPress, and share with QR codes."
 msgstr ""
 
 #. Author of the plugin
+#: lupofy.php
 msgid "Nexiby LLC"
 msgstr ""
 
 #. Author URI of the plugin
+#: lupofy.php
 msgid "https://nexiby.com/"
 msgstr ""
 
@@ -46,22 +51,22 @@ msgstr ""
 
 #: includes/class-admin-ui.php:189
 #: includes/class-admin-ui.php:616
-#: includes/class-settings.php:452
+#: includes/class-settings.php:497
 #: src/editor/index.js:401
 msgid "Connect to Lupofy"
 msgstr ""
 
 #: includes/class-admin-ui.php:199
-#: includes/class-settings.php:189
-#: includes/class-settings.php:586
-#: includes/class-settings.php:591
+#: includes/class-settings.php:181
+#: includes/class-settings.php:631
+#: includes/class-settings.php:636
 #: src/editor/index.js:355
 msgid "Upgrade plan"
 msgstr ""
 
 #: includes/class-admin-ui.php:201
-#: includes/class-auth.php:518
-#: includes/class-settings.php:190
+#: includes/class-auth.php:535
+#: includes/class-settings.php:182
 #: src/editor/index.js:362
 msgid "Reconnect"
 msgstr ""
@@ -72,11 +77,11 @@ msgid "Choose another domain"
 msgstr ""
 
 #: includes/class-admin-ui.php:236
-#: includes/class-settings.php:174
-#: includes/class-settings.php:918
-#: includes/class-settings.php:927
-#: includes/class-settings.php:936
-#: includes/class-shortcode.php:131
+#: includes/class-settings.php:166
+#: includes/class-settings.php:963
+#: includes/class-settings.php:972
+#: includes/class-settings.php:981
+#: includes/class-shortcode.php:146
 #: src/editor/index.js:429
 msgid "Copy"
 msgstr ""
@@ -92,13 +97,13 @@ msgid "Total clicks"
 msgstr ""
 
 #: includes/class-admin-ui.php:254
-#: includes/class-settings.php:192
+#: includes/class-settings.php:184
 #: src/editor/index.js:470
 msgid "Refresh"
 msgstr ""
 
 #: includes/class-admin-ui.php:260
-#: includes/class-settings.php:181
+#: includes/class-settings.php:173
 #: src/editor/index.js:483
 msgid "Edit alias"
 msgstr ""
@@ -119,13 +124,13 @@ msgid "Custom alias"
 msgstr ""
 
 #: includes/class-admin-ui.php:275
-#: includes/class-settings.php:182
+#: includes/class-settings.php:174
 #: src/editor/index.js:527
 msgid "Save"
 msgstr ""
 
 #: includes/class-admin-ui.php:278
-#: includes/class-settings.php:183
+#: includes/class-settings.php:175
 #: src/editor/index.js:536
 msgid "Cancel"
 msgstr ""
@@ -178,17 +183,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-admin-ui.php:431
-#: includes/class-shortcode.php:249
+#: includes/class-shortcode.php:264
 msgid "Copy short link"
 msgstr ""
 
 #: includes/class-admin-ui.php:439
-#: includes/class-settings.php:175
+#: includes/class-settings.php:167
 msgid "Show QR code"
 msgstr ""
 
 #: includes/class-admin-ui.php:450
-#: includes/class-settings.php:177
+#: includes/class-settings.php:169
 msgid "Create"
 msgstr ""
 
@@ -202,7 +207,7 @@ msgstr ""
 
 #: includes/class-admin-ui.php:565
 #: includes/class-admin-ui.php:570
-#: includes/class-settings.php:194
+#: includes/class-settings.php:186
 #: src/editor/index.js:195
 #: src/editor/index.js:201
 msgid "Updated just now"
@@ -211,6 +216,7 @@ msgstr ""
 #. translators: %d: number of minutes since click stats were fetched
 #: includes/class-admin-ui.php:575
 #: src/editor/index.js:205
+#, php-format,js-format
 msgid "Updated %d min ago"
 msgid_plural "Updated %d mins ago"
 msgstr[0] ""
@@ -249,14 +255,14 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-api.php:580
-#: includes/class-api.php:632
-#: includes/class-api.php:686
-#: includes/class-api.php:766
-#: includes/class-api.php:846
-#: includes/class-api.php:925
+#: includes/class-api.php:587
+#: includes/class-api.php:639
+#: includes/class-api.php:693
+#: includes/class-api.php:775
+#: includes/class-api.php:855
+#: includes/class-api.php:934
 #: includes/class-publish.php:487
-#: includes/class-settings.php:178
+#: includes/class-settings.php:170
 #: src/editor/index.js:139
 #: src/editor/index.js:239
 #: src/editor/index.js:272
@@ -265,46 +271,46 @@ msgstr ""
 msgid "Couldn't reach Lupofy, try again."
 msgstr ""
 
-#: includes/class-api.php:602
-#: includes/class-api.php:653
-#: includes/class-api.php:909
+#: includes/class-api.php:609
+#: includes/class-api.php:660
+#: includes/class-api.php:918
 #: includes/class-auth.php:189
 #: includes/class-auth.php:208
 #: includes/class-auth.php:230
-#: includes/class-publish.php:822
-#: includes/class-publish.php:878
+#: includes/class-publish.php:823
+#: includes/class-publish.php:881
 msgid "Your Lupofy connection expired. Reconnect."
 msgstr ""
 
-#: includes/class-api.php:907
+#: includes/class-api.php:916
 msgid "The destination URL is not a valid HTTP or HTTPS link."
 msgstr ""
 
-#: includes/class-api.php:911
+#: includes/class-api.php:920
 msgid "The selected domain is unavailable. Please choose another domain in Lupofy settings."
 msgstr ""
 
-#: includes/class-api.php:913
+#: includes/class-api.php:922
 msgid "That alias is already used on this domain. Please try a different alias."
 msgstr ""
 
-#: includes/class-api.php:915
+#: includes/class-api.php:924
 msgid "That alias is reserved. Please try a different alias."
 msgstr ""
 
-#: includes/class-api.php:917
+#: includes/class-api.php:926
 msgid "That alias is too short for this domain. Please choose a longer alias."
 msgstr ""
 
-#: includes/class-api.php:919
+#: includes/class-api.php:928
 msgid "That alias is not valid. Please choose a different alias."
 msgstr ""
 
-#: includes/class-api.php:921
+#: includes/class-api.php:930
 msgid "You have reached your current Lupofy plan limit."
 msgstr ""
 
-#: includes/class-api.php:923
+#: includes/class-api.php:932
 msgid "Too many requests to Lupofy. Retrying automatically."
 msgstr ""
 
@@ -316,35 +322,35 @@ msgstr ""
 msgid "You do not have permission to connect Lupofy."
 msgstr ""
 
-#: includes/class-auth.php:373
+#: includes/class-auth.php:386
 msgid "Connection was canceled or denied."
 msgstr ""
 
-#: includes/class-auth.php:396
+#: includes/class-auth.php:407
 msgid "Connection verification failed or expired. Please click Connect to Lupofy to try again."
 msgstr ""
 
-#: includes/class-auth.php:434
+#: includes/class-auth.php:445
 msgid "Your WordPress site is now connected to Lupofy!"
 msgstr ""
 
-#: includes/class-auth.php:450
+#: includes/class-auth.php:461
 msgid "You do not have permission to disconnect Lupofy."
 msgstr ""
 
-#: includes/class-auth.php:470
+#: includes/class-auth.php:481
 msgid "Disconnected from Lupofy. Your existing short links will continue working on Lupofy."
 msgstr ""
 
-#: includes/class-auth.php:515
+#: includes/class-auth.php:532
 msgid "Lupofy:"
 msgstr ""
 
-#: includes/class-auth.php:516
+#: includes/class-auth.php:533
 msgid "Your Lupofy connection expired."
 msgstr ""
 
-#: includes/class-auth.php:520
+#: includes/class-auth.php:537
 msgid "Dismiss"
 msgstr ""
 
@@ -352,34 +358,34 @@ msgstr ""
 msgid "Could not determine a valid URL for this post."
 msgstr ""
 
-#: includes/class-publish.php:667
+#: includes/class-publish.php:668
 msgid "Post not found."
 msgstr ""
 
-#: includes/class-publish.php:675
+#: includes/class-publish.php:676
 msgid "You do not have permission to manage the short link for this post."
 msgstr ""
 
-#: includes/class-publish.php:774
+#: includes/class-publish.php:775
 msgid "Connect your site to Lupofy first."
 msgstr ""
 
-#: includes/class-publish.php:782
+#: includes/class-publish.php:783
 msgid "Publish this post before creating a short link."
 msgstr ""
 
-#: includes/class-publish.php:831
-#: includes/class-publish.php:887
+#: includes/class-publish.php:832
+#: includes/class-publish.php:890
 msgid "No short link exists for this post yet."
 msgstr ""
 
-#: includes/class-publish.php:839
+#: includes/class-publish.php:840
 msgid "Please enter a valid alias using letters, numbers, hyphens, or underscores."
 msgstr ""
 
 #: includes/class-settings.php:63
 #: includes/class-settings.php:64
-#: includes/class-settings.php:386
+#: includes/class-settings.php:431
 msgid "Lupofy"
 msgstr ""
 
@@ -391,461 +397,472 @@ msgstr ""
 msgid "Account, domains, and usage data synced from Lupofy."
 msgstr ""
 
-#: includes/class-settings.php:173
-#: includes/class-shortcode.php:75
+#: includes/class-settings.php:165
+#: includes/class-shortcode.php:90
 #: src/editor/index.js:428
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-settings.php:176
+#: includes/class-settings.php:168
 msgid "Creating..."
 msgstr ""
 
-#: includes/class-settings.php:179
+#: includes/class-settings.php:171
 msgid "Disconnect this site from Lupofy? Your existing short links will keep working on Lupofy."
 msgstr ""
 
-#: includes/class-settings.php:180
+#: includes/class-settings.php:172
 msgid "clicks"
 msgstr ""
 
-#: includes/class-settings.php:184
+#: includes/class-settings.php:176
 msgid "Saving..."
 msgstr ""
 
-#: includes/class-settings.php:185
+#: includes/class-settings.php:177
 #: src/editor/index.js:620
 msgid "Generating QR code..."
 msgstr ""
 
-#: includes/class-settings.php:186
+#: includes/class-settings.php:178
 #: src/editor/index.js:612
 msgid "Short Link QR Code"
 msgstr ""
 
-#: includes/class-settings.php:187
+#: includes/class-settings.php:179
 #: src/editor/index.js:641
 msgid "Download PNG"
 msgstr ""
 
-#: includes/class-settings.php:188
+#: includes/class-settings.php:180
 #: src/editor/index.js:648
 msgid "Download SVG"
 msgstr ""
 
-#: includes/class-settings.php:191
+#: includes/class-settings.php:183
 msgid "Alias (optional)"
 msgstr ""
 
-#: includes/class-settings.php:193
+#: includes/class-settings.php:185
 #: src/editor/index.js:469
 msgid "Refreshing..."
 msgstr ""
 
-#: includes/class-settings.php:329
+#: includes/class-settings.php:187
+msgid "Close"
+msgstr ""
+
+#: includes/class-settings.php:188
+msgid "QR code for this short link"
+msgstr ""
+
+#: includes/class-settings.php:374
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/class-settings.php:387
+#: includes/class-settings.php:432
 msgid "Branded Short Links & Analytics"
 msgstr ""
 
-#: includes/class-settings.php:392
+#: includes/class-settings.php:437
 msgid "Connected"
 msgstr ""
 
-#: includes/class-settings.php:401
-#: includes/class-settings.php:572
+#: includes/class-settings.php:446
+#: includes/class-settings.php:617
 msgid "Upgrade"
 msgstr ""
 
-#: includes/class-settings.php:411
+#: includes/class-settings.php:456
 msgid "Sync data"
 msgstr ""
 
-#: includes/class-settings.php:414
+#: includes/class-settings.php:459
 msgid "Open Lupofy"
 msgstr ""
 
-#: includes/class-settings.php:419
+#: includes/class-settings.php:464
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-settings.php:438
+#: includes/class-settings.php:483
 msgid "One-click OAuth connection, no API keys needed"
 msgstr ""
 
-#: includes/class-settings.php:442
+#: includes/class-settings.php:487
 msgid "Branded short links for every post"
 msgstr ""
 
-#: includes/class-settings.php:446
+#: includes/class-settings.php:491
 msgid "Connect your Lupofy account to create short links on your own domain and see clicks right in WordPress."
 msgstr ""
 
-#: includes/class-settings.php:455
+#: includes/class-settings.php:500
 msgid "No account? Create one free"
 msgstr ""
 
-#: includes/class-settings.php:465
+#: includes/class-settings.php:510
 msgid "Auto-created on publish"
 msgstr ""
 
-#: includes/class-settings.php:466
+#: includes/class-settings.php:511
 msgid "Generate clean branded links on your custom domain automatically in the background."
 msgstr ""
 
-#: includes/class-settings.php:474
+#: includes/class-settings.php:519
 msgid "Clicks inside wp-admin"
 msgstr ""
 
-#: includes/class-settings.php:475
+#: includes/class-settings.php:520
 msgid "Track total and 7-day click counts in the editor, Posts list, and Dashboard widget."
 msgstr ""
 
-#: includes/class-settings.php:483
+#: includes/class-settings.php:528
 msgid "QR codes & share tools"
 msgstr ""
 
-#: includes/class-settings.php:484
+#: includes/class-settings.php:529
 msgid "Download PNG/SVG QR codes from the editor, plus lightweight shortcodes and share buttons."
 msgstr ""
 
-#: includes/class-settings.php:491
+#: includes/class-settings.php:536
 msgid "Privacy-first: Sends only post URL, title, site URL, site name, and post ID. Zero visitor data is collected."
 msgstr ""
 
-#: includes/class-settings.php:533
+#: includes/class-settings.php:578
 msgid "Connected Account"
 msgstr ""
 
-#: includes/class-settings.php:534
+#: includes/class-settings.php:579
 msgid "One WordPress site linked to one Lupofy workspace."
 msgstr ""
 
-#: includes/class-settings.php:537
+#: includes/class-settings.php:582
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-settings.php:542
+#: includes/class-settings.php:587
 msgid "Account"
 msgstr ""
 
-#: includes/class-settings.php:543
+#: includes/class-settings.php:588
 msgid "Connected User"
 msgstr ""
 
-#: includes/class-settings.php:549
+#: includes/class-settings.php:594
 msgid "Workspace"
 msgstr ""
 
-#: includes/class-settings.php:550
+#: includes/class-settings.php:595
 msgid "Default Workspace"
 msgstr ""
 
-#: includes/class-settings.php:553
+#: includes/class-settings.php:598
 msgid "Plan"
 msgstr ""
 
-#: includes/class-settings.php:555
+#: includes/class-settings.php:600
 msgid "Free"
 msgstr ""
 
-#: includes/class-settings.php:558
+#: includes/class-settings.php:603
 msgid "To switch workspaces, disconnect and reconnect."
 msgstr ""
 
-#: includes/class-settings.php:567
+#: includes/class-settings.php:612
 msgid "Plan Usage"
 msgstr ""
 
-#: includes/class-settings.php:568
+#: includes/class-settings.php:613
 msgid "WordPress links share your workspace allowance."
 msgstr ""
 
 #. translators: %d: plan link limit
-#: includes/class-settings.php:582
+#: includes/class-settings.php:627
+#, php-format
 msgid "You've reached your plan limit of %d links this period."
 msgstr ""
 
-#: includes/class-settings.php:590
+#: includes/class-settings.php:635
 msgid "You're approaching your plan link limit."
 msgstr ""
 
-#: includes/class-settings.php:598
+#: includes/class-settings.php:643
 msgid "Short Links"
 msgstr ""
 
-#: includes/class-settings.php:606
+#: includes/class-settings.php:651
 msgid "Link Edits"
 msgstr ""
 
-#: includes/class-settings.php:615
+#: includes/class-settings.php:660
 msgid "QR Codes"
 msgstr ""
 
-#: includes/class-settings.php:638
+#: includes/class-settings.php:683
 msgid "Link Creation & Branded Domain"
 msgstr ""
 
-#: includes/class-settings.php:639
+#: includes/class-settings.php:684
 msgid "Choose which domain and alias format to use when short links are created."
 msgstr ""
 
-#: includes/class-settings.php:646
+#: includes/class-settings.php:691
 msgid "Domain"
 msgstr ""
 
-#: includes/class-settings.php:651
+#: includes/class-settings.php:696
 msgid "Workspace default"
 msgstr ""
 
-#: includes/class-settings.php:667
+#: includes/class-settings.php:712
 msgid "Only active, usable domains in your connected workspace are listed."
 msgstr ""
 
-#: includes/class-settings.php:675
+#: includes/class-settings.php:720
 msgid "Auto-create on publish"
 msgstr ""
 
-#: includes/class-settings.php:678
+#: includes/class-settings.php:723
 msgid "Automatically create a branded short link in the background when a post is first published."
 msgstr ""
 
-#: includes/class-settings.php:688
+#: includes/class-settings.php:733
 msgid "Post types to include"
 msgstr ""
 
-#: includes/class-settings.php:702
+#: includes/class-settings.php:747
 msgid "Selected post types get auto-creation, the editor short link box, and the Clicks column."
 msgstr ""
 
-#: includes/class-settings.php:707
+#: includes/class-settings.php:752
 msgid "Alias style"
 msgstr ""
 
-#: includes/class-settings.php:712
+#: includes/class-settings.php:757
 msgid "Post slug"
 msgstr ""
 
-#: includes/class-settings.php:713
+#: includes/class-settings.php:758
 msgid "e.g. go.domain.com/spring-guide (falls back automatically if taken)"
 msgstr ""
 
-#: includes/class-settings.php:720
+#: includes/class-settings.php:765
 msgid "Let Lupofy generate one"
 msgstr ""
 
-#: includes/class-settings.php:721
+#: includes/class-settings.php:766
 msgid "e.g. go.domain.com/k9x2p (compact generated short code)"
 msgstr ""
 
-#: includes/class-settings.php:731
+#: includes/class-settings.php:776
 msgid "Update destination when the permalink changes"
 msgstr ""
 
-#: includes/class-settings.php:734
+#: includes/class-settings.php:779
 msgid "Each destination update counts as an edit toward your plan limit. WordPress already redirects old slugs when this is off."
 msgstr ""
 
-#: includes/class-settings.php:749
+#: includes/class-settings.php:794
 msgid "WordPress Admin & Analytics"
 msgstr ""
 
-#: includes/class-settings.php:750
+#: includes/class-settings.php:795
 msgid "Control where Lupofy click stats appear in your WordPress dashboard."
 msgstr ""
 
-#: includes/class-settings.php:758
+#: includes/class-settings.php:803
 msgid "Show Clicks column"
 msgstr ""
 
-#: includes/class-settings.php:761
+#: includes/class-settings.php:806
 msgid "Display total clicks and a one-click copy link in your Posts and Pages list tables."
 msgstr ""
 
-#: includes/class-settings.php:773
+#: includes/class-settings.php:818
 msgid "Show QR button in Clicks column"
 msgstr ""
 
-#: includes/class-settings.php:776
+#: includes/class-settings.php:821
 msgid "Add a quick QR code button next to each short link in the Posts and Pages lists to preview and download PNG or SVG QR codes."
 msgstr ""
 
-#: includes/class-settings.php:788
+#: includes/class-settings.php:833
 msgid "Dashboard widget"
 msgstr ""
 
-#: includes/class-settings.php:791
+#: includes/class-settings.php:836
 msgid "Show \"Lupofy: top links this week\" on the main WordPress Dashboard screen."
 msgstr ""
 
-#: includes/class-settings.php:806
+#: includes/class-settings.php:851
 msgid "Share Buttons"
 msgstr ""
 
-#: includes/class-settings.php:807
+#: includes/class-settings.php:852
 msgid "Lightweight buttons that share your Lupofy short link with zero third-party scripts."
 msgstr ""
 
-#: includes/class-settings.php:815
+#: includes/class-settings.php:860
 msgid "Enable share buttons"
 msgstr ""
 
-#: includes/class-settings.php:818
+#: includes/class-settings.php:863
 msgid "Shares use your post short link so every click from social networks is tracked in Lupofy."
 msgstr ""
 
-#: includes/class-settings.php:828
+#: includes/class-settings.php:873
 msgid "Networks"
 msgstr ""
 
-#: includes/class-settings.php:832
-#: includes/class-shortcode.php:207
+#: includes/class-settings.php:877
+#: includes/class-shortcode.php:222
 msgid "X"
 msgstr ""
 
-#: includes/class-settings.php:833
-#: includes/class-shortcode.php:218
+#: includes/class-settings.php:878
+#: includes/class-shortcode.php:233
 msgid "Facebook"
 msgstr ""
 
-#: includes/class-settings.php:834
-#: includes/class-shortcode.php:229
+#: includes/class-settings.php:879
+#: includes/class-shortcode.php:244
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/class-settings.php:835
-#: includes/class-shortcode.php:240
+#: includes/class-settings.php:880
+#: includes/class-shortcode.php:255
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/class-settings.php:836
-#: includes/class-shortcode.php:250
+#: includes/class-settings.php:881
+#: includes/class-shortcode.php:265
 msgid "Copy link"
 msgstr ""
 
-#: includes/class-settings.php:852
+#: includes/class-settings.php:897
 msgid "Position"
 msgstr ""
 
-#: includes/class-settings.php:857
+#: includes/class-settings.php:902
 msgid "After content"
 msgstr ""
 
-#: includes/class-settings.php:860
+#: includes/class-settings.php:905
 msgid "None (manual via shortcode only)"
 msgstr ""
 
-#: includes/class-settings.php:872
+#: includes/class-settings.php:917
 msgid "Data & Uninstall"
 msgstr ""
 
-#: includes/class-settings.php:873
+#: includes/class-settings.php:918
 msgid "Manage what happens to stored post link metadata if you uninstall Lupofy."
 msgstr ""
 
-#: includes/class-settings.php:881
+#: includes/class-settings.php:926
 msgid "Delete all Lupofy data on uninstall"
 msgstr ""
 
-#: includes/class-settings.php:884
+#: includes/class-settings.php:929
 msgid "Off by default so your post short links automatically come back if you reinstall. Enable to also remove _lupofy_* post meta on uninstall."
 msgstr ""
 
-#: includes/class-settings.php:895
+#: includes/class-settings.php:940
 msgid "Your short links keep working on Lupofy even if you disconnect or uninstall this plugin."
 msgstr ""
 
-#: includes/class-settings.php:902
+#: includes/class-settings.php:947
 msgid "Save Changes"
 msgstr ""
 
-#: includes/class-settings.php:909
+#: includes/class-settings.php:954
 msgid "Shortcode Quick Reference"
 msgstr ""
 
-#: includes/class-settings.php:910
+#: includes/class-settings.php:955
 msgid "Embed the current post short link anywhere in your content or templates."
 msgstr ""
 
-#: includes/class-settings.php:914
+#: includes/class-settings.php:959
 msgid "Basic short link"
 msgstr ""
 
-#: includes/class-settings.php:917
-#: includes/class-settings.php:926
-#: includes/class-settings.php:935
+#: includes/class-settings.php:962
+#: includes/class-settings.php:971
+#: includes/class-settings.php:980
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/class-settings.php:923
+#: includes/class-settings.php:968
 msgid "Custom text + Copy button"
 msgstr ""
 
-#: includes/class-settings.php:932
+#: includes/class-settings.php:977
 msgid "With QR code image"
 msgstr ""
 
-#: includes/class-settings.php:944
+#: includes/class-settings.php:989
 msgid "Helpful Links"
 msgstr ""
 
-#: includes/class-settings.php:946
+#: includes/class-settings.php:991
 msgid "Lupofy Dashboard"
 msgstr ""
 
-#: includes/class-settings.php:947
-msgid "WordPress Plugin Guide"
+#: includes/class-settings.php:992
+msgid "Lupofy Help Center"
 msgstr ""
 
-#: includes/class-settings.php:948
+#: includes/class-settings.php:993
 msgid "Privacy Policy"
 msgstr ""
 
-#: includes/class-settings.php:949
+#: includes/class-settings.php:994
 msgid "Terms of Service"
 msgstr ""
 
-#: includes/class-settings.php:950
+#: includes/class-settings.php:995
 msgid "Contact Support"
 msgstr ""
 
-#: includes/class-settings.php:985
+#: includes/class-settings.php:1030
 msgid "Unlimited"
 msgstr ""
 
 #. translators: %s: plan reset date
-#: includes/class-settings.php:1126
+#: includes/class-settings.php:1171
+#, php-format
 msgid "Resets on %s"
 msgstr ""
 
 #. translators: %s: short URL
-#: includes/class-shortcode.php:145
+#: includes/class-shortcode.php:160
+#, php-format
 msgid "QR code for %s"
 msgstr ""
 
-#: includes/class-shortcode.php:206
+#: includes/class-shortcode.php:221
 msgid "Share on X"
 msgstr ""
 
-#: includes/class-shortcode.php:217
+#: includes/class-shortcode.php:232
 msgid "Share on Facebook"
 msgstr ""
 
-#: includes/class-shortcode.php:228
+#: includes/class-shortcode.php:243
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: includes/class-shortcode.php:239
+#: includes/class-shortcode.php:254
 msgid "Share on WhatsApp"
 msgstr ""
 
-#: includes/class-shortcode.php:262
+#: includes/class-shortcode.php:277
 msgid "Share this post"
 msgstr ""
 
-#: includes/class-shortcode.php:263
+#: includes/class-shortcode.php:278
 msgid "Share:"
 msgstr ""
 

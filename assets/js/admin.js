@@ -501,7 +501,7 @@
 			'<div class="lupofy-modal" role="dialog" aria-modal="true" aria-label="' + escapeAttr(i18n.qrTitle || 'Short Link QR Code') + '">' +
 			'<div class="lupofy-modal__header">' +
 			'<h3>' + escapeHtml(i18n.qrTitle || 'Short Link QR Code') + '</h3>' +
-			'<button type="button" class="lupofy-modal__close" aria-label="Close">&times;</button>' +
+			'<button type="button" class="lupofy-modal__close" aria-label="' + escapeAttr(i18n.close || 'Close') + '">&times;</button>' +
 			'</div>' +
 			'<div class="lupofy-modal__qr-preview"><div class="lupofy-spinner-wrap"><span class="lupofy-spinner" aria-hidden="true"></span><span>' + escapeHtml(i18n.loadingQr || 'Generating QR code...') + '</span></div></div>' +
 			'<div class="lupofy-modal__actions">' +
@@ -528,7 +528,7 @@
 
 		restFetch('post/' + encodeURIComponent(postId) + '/qr?format=svg&size=300')
 			.then(function (data) {
-				preview.innerHTML = '<img src="' + escapeAttr(data.data_uri) + '" alt="QR code" />';
+				preview.innerHTML = '<img src="' + escapeAttr(data.data_uri) + '" alt="' + escapeAttr(i18n.qrAlt || 'QR code') + '" />';
 				svgBtn.disabled = false;
 				pngBtn.disabled = false;
 

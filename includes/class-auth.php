@@ -366,10 +366,23 @@ class Auth {
 
 		$transient_key = $this->get_pkce_transient_key();
 		$stored        = get_transient( $transient_key );
-		delete_transient( $transient_key );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified against server-side PKCE state transient.
+		$state       = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
+		$state_valid = is_array( $stored ) && ! empty( $stored['state'] ) && '' !== $state && hash_equals( (string) $stored['state'], $state );
+
+		// Ignore callbacks that do not belong to a connect flow this user started,
+		// so a crafted link cannot show a message or cancel a pending connection.
+		if ( ! is_array( $stored ) || ( $has_error && ! $state_valid ) ) {
+			return;
+		}
+
+		if ( $state_valid ) {
+			delete_transient( $transient_key );
+		}
 
 		if ( $has_error ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- OAuth error return.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- OAuth error return verified via state above.
 			$error_desc = isset( $_GET['error_description'] ) ? sanitize_text_field( wp_unslash( $_GET['error_description'] ) ) : __( 'Connection was canceled or denied.', 'lupofy' );
 			set_transient(
 				'lupofy_admin_flash_' . get_current_user_id(),
@@ -385,10 +398,8 @@ class Auth {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified against server-side PKCE state transient.
 		$code = sanitize_text_field( wp_unslash( $_GET['code'] ) );
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified against server-side PKCE state transient.
-		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
 
-		if ( ! is_array( $stored ) || empty( $stored['state'] ) || empty( $stored['code_verifier'] ) || ! hash_equals( (string) $stored['state'], $state ) ) {
+		if ( ! $state_valid || empty( $stored['code_verifier'] ) ) {
 			set_transient(
 				'lupofy_admin_flash_' . get_current_user_id(),
 				array(
@@ -507,11 +518,17 @@ class Auth {
 			return;
 		}
 
+		// Show the notice only where it is relevant: Dashboard, Plugins, and the Lupofy screen.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins', 'toplevel_page_lupofy' ), true ) ) {
+			return;
+		}
+
 		$reconnect_url = admin_url( 'admin.php?page=lupofy' );
 		$dismiss_url   = wp_nonce_url( add_query_arg( 'lupofy_dismiss_expired', '1' ), 'lupofy_dismiss_expired' );
 
 		printf(
-			'<div class="notice notice-warning is-dismissible lupofy-expired-notice"><p><strong>%1$s</strong> %2$s <a href="%3$s" class="button button-primary button-small lupofy-notice-reconnect">%4$s</a> <a href="%5$s" class="lupofy-notice-dismiss">%6$s</a></p></div>',
+			'<div class="notice notice-warning lupofy-expired-notice"><p><strong>%1$s</strong> %2$s <a href="%3$s" class="button button-primary button-small lupofy-notice-reconnect">%4$s</a> <a href="%5$s" class="lupofy-notice-dismiss">%6$s</a></p></div>',
 			esc_html__( 'Lupofy:', 'lupofy' ),
 			esc_html__( 'Your Lupofy connection expired.', 'lupofy' ),
 			esc_url( $reconnect_url ),

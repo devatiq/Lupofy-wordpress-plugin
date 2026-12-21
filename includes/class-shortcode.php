@@ -19,6 +19,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Shortcode {
 
 	/**
+	 * Post meta key holding the stored QR code data URI.
+	 *
+	 * @var string
+	 */
+	const QR_META_KEY = '_lupofy_qr_image';
+
+	/**
+	 * WP-Cron hook that fetches a post's QR code in the background.
+	 *
+	 * @var string
+	 */
+	const QR_CRON_HOOK = 'lupofy_fetch_post_qr';
+
+	/**
 	 * Auth service.
 	 *
 	 * @var Auth
@@ -45,6 +59,7 @@ class Shortcode {
 		add_shortcode( 'lupofy_link', array( $this, 'render_shortcode' ) );
 		add_filter( 'the_content', array( $this, 'append_share_buttons' ), 30 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_frontend_assets' ) );
+		add_action( self::QR_CRON_HOOK, array( $this, 'handle_scheduled_qr_fetch' ) );
 	}
 
 	/**
@@ -138,7 +153,7 @@ class Shortcode {
 				$html .= sprintf(
 					// phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- QR codes are inline data URIs, not Media Library attachments.
 					'<span class="lupofy-shortcode__qr"><img src="%1$s" alt="%2$s" width="160" height="160" loading="lazy" /></span>',
-					esc_attr( $qr_data_uri ),
+					esc_url( $qr_data_uri, array( 'data' ) ),
 					esc_attr(
 						sprintf(
 							/* translators: %s: short URL */
@@ -283,40 +298,83 @@ class Shortcode {
 			esc_attr( $css_class ),
 			esc_url( $url ),
 			esc_attr( $aria_label ),
-			$svg_icon,
+			wp_kses( $svg_icon, self::get_allowed_svg_tags() ),
 			esc_html( $label )
 		);
 	}
 
 	/**
-	 * Fetch and cache the QR code SVG data URI server-side so visitor browsers never call Lupofy directly.
+	 * Allowed tags and attributes for the inline share-button SVG icons.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	private static function get_allowed_svg_tags() {
+		return array(
+			'svg'  => array(
+				'width'       => true,
+				'height'      => true,
+				'viewbox'     => true,
+				'fill'        => true,
+				'aria-hidden' => true,
+			),
+			'path' => array(
+				'd' => true,
+			),
+		);
+	}
+
+	/**
+	 * Return the stored QR code data URI for a post.
+	 *
+	 * Visitor page views never contact Lupofy: when no QR image is stored yet, a
+	 * background WP-Cron event fetches it once and saves it with the post.
 	 *
 	 * @param int $post_id Post ID.
-	 * @return string Data URI or empty string on failure.
+	 * @return string Data URI or empty string when not available yet.
 	 */
 	private function get_cached_qr_data_uri( $post_id ) {
+		$data_uri = (string) get_post_meta( $post_id, self::QR_META_KEY, true );
+		if ( 0 === strpos( $data_uri, 'data:image/' ) ) {
+			return $data_uri;
+		}
+
 		$link_id = (string) get_post_meta( $post_id, '_lupofy_link_id', true );
 		if ( '' === $link_id || ! $this->auth->is_connected() ) {
 			return '';
 		}
 
-		$cache_key = 'lupofy_qr_' . md5( $link_id . '|svg|240' );
-		$cached    = get_transient( $cache_key );
-		if ( is_string( $cached ) && '' !== $cached ) {
-			return $cached;
+		$args = array( (int) $post_id );
+		if ( ! get_transient( 'lupofy_qr_retry_' . (int) $post_id ) && ! wp_next_scheduled( self::QR_CRON_HOOK, $args ) ) {
+			wp_schedule_single_event( time(), self::QR_CRON_HOOK, $args );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Background cron handler: fetch the QR code for a post once and store it as post meta.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return void
+	 */
+	public function handle_scheduled_qr_fetch( $post_id ) {
+		$post_id = absint( $post_id );
+		$link_id = (string) get_post_meta( $post_id, '_lupofy_link_id', true );
+		if ( '' === $link_id || ! $this->auth->is_connected() ) {
+			return;
 		}
 
 		$qr = $this->api->get_qr( $link_id, 'svg', 240 );
 		if ( is_wp_error( $qr ) || empty( $qr['body'] ) ) {
-			return '';
+			// Wait an hour before another attempt so failures do not repeat on every page view.
+			set_transient( 'lupofy_qr_retry_' . $post_id, 1, HOUR_IN_SECONDS );
+			return;
 		}
 
 		$mime = ( 'png' === $qr['format'] ) ? 'image/png' : 'image/svg+xml';
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Embeds server-fetched QR image without exposing tokens or contacting Lupofy from visitor browsers.
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Stores the server-fetched QR image as a data URI so visitor browsers never contact Lupofy.
 		$data_uri = 'data:' . $mime . ';base64,' . base64_encode( $qr['body'] );
 
-		set_transient( $cache_key, $data_uri, DAY_IN_SECONDS );
-
-		return $data_uri;
+		update_post_meta( $post_id, self::QR_META_KEY, $data_uri );
 	}
 }

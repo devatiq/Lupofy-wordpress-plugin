@@ -1448,3 +1448,25 @@
 		grid-template-columns: 1fr;
 	}
 }
+/* Utility classes used by the classic meta box and dashboard widget. */
+.lupofy-m-0 {
+	margin: 0;
+}
+
+.lupofy-mb-8 {
+	margin: 0 0 8px;
+}
+
+.lupofy-mb-12 {
+	margin: 0 0 12px;
+}
+
+.lupofy-muted {
+	color: #64748b;
+}
+
+.lupofy-block-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}

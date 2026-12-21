@@ -132,15 +132,7 @@ class Settings {
 			'#adminmenu .toplevel_page_lupofy .wp-menu-image img { padding-top: 5px !important; }'
 		);
 
-		$allowed_hooks = array(
-			'toplevel_page_lupofy',
-			'edit.php',
-			'index.php',
-			'post.php',
-			'post-new.php',
-		);
-
-		if ( ! in_array( $hook_suffix, $allowed_hooks, true ) ) {
+		if ( ! $this->screen_needs_assets( $hook_suffix ) ) {
 			return;
 		}
 
@@ -192,9 +184,45 @@ class Settings {
 					'refresh'           => __( 'Refresh', 'lupofy' ),
 					'refreshing'        => __( 'Refreshing...', 'lupofy' ),
 					'updatedJustNow'    => __( 'Updated just now', 'lupofy' ),
+					'close'             => __( 'Close', 'lupofy' ),
+					'qrAlt'             => __( 'QR code for this short link', 'lupofy' ),
 				),
 			)
 		);
+	}
+
+	/**
+	 * Whether the current admin screen shows a Lupofy UI that needs admin.css and admin.js.
+	 *
+	 * @param string $hook_suffix Current admin page hook suffix.
+	 * @return bool
+	 */
+	private function screen_needs_assets( $hook_suffix ) {
+		if ( 'toplevel_page_lupofy' === $hook_suffix ) {
+			return true;
+		}
+
+		$settings = lupofy_get_settings();
+
+		if ( 'index.php' === $hook_suffix ) {
+			return ! empty( $settings['show_dashboard_widget'] ) && current_user_can( 'edit_posts' );
+		}
+
+		if ( ! in_array( $hook_suffix, array( 'edit.php', 'post.php', 'post-new.php' ), true ) ) {
+			return false;
+		}
+
+		$screen     = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$post_types = is_array( $settings['post_types'] ) ? $settings['post_types'] : array();
+		if ( ! $screen || empty( $screen->post_type ) || ! in_array( $screen->post_type, $post_types, true ) ) {
+			return false;
+		}
+
+		if ( 'edit.php' === $hook_suffix ) {
+			return ! empty( $settings['show_clicks_column'] );
+		}
+
+		return true;
 	}
 
 	/**
@@ -241,8 +269,25 @@ class Settings {
 			$position = 'after_content';
 		}
 
+		$domain_id = isset( $input['domain_id'] ) ? sanitize_text_field( (string) $input['domain_id'] ) : '';
+		if ( '' !== $domain_id && $this->auth->is_connected() ) {
+			$usable = $this->api->get_usable_domains();
+			if ( ! is_wp_error( $usable ) ) {
+				$usable_ids = array();
+				foreach ( $usable as $domain ) {
+					if ( isset( $domain['id'] ) ) {
+						$usable_ids[] = (string) $domain['id'];
+					}
+				}
+				// Fall back to the workspace default when the domain is not usable in this workspace.
+				if ( ! in_array( $domain_id, $usable_ids, true ) ) {
+					$domain_id = '';
+				}
+			}
+		}
+
 		$sanitized = array(
-			'domain_id'                  => isset( $input['domain_id'] ) ? sanitize_text_field( (string) $input['domain_id'] ) : '',
+			'domain_id'                  => $domain_id,
 			'auto_create'                => ! empty( $input['auto_create'] ),
 			'post_types'                 => $selected_types,
 			'alias_style'                => $alias_style,
@@ -363,15 +408,15 @@ class Settings {
 		<header class="lupofy-topbar">
 			<div class="lupofy-topbar__brand">
 				<span class="lupofy-logo-mark" aria-hidden="true">
-					<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+					<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
 						<defs>
-							<linearGradient id="linear-gradient" x1="178.68" y1="72.5" x2="411.62" y2="454.72" gradientUnits="userSpaceOnUse">
+							<linearGradient id="lupofy-logo-gradient" x1="178.68" y1="72.5" x2="411.62" y2="454.72" gradientUnits="userSpaceOnUse">
 								<stop offset="0" stop-color="#559fff"/>
 								<stop offset=".41" stop-color="#3b7ff4"/>
 								<stop offset=".76" stop-color="#2a6bed"/>
 								<stop offset="1" stop-color="#2564eb"/>
 							</linearGradient>
-							<filter id="drop-shadow-1" x="56.58" y="1.57" width="398.85" height="508.86" filterUnits="userSpaceOnUse">
+							<filter id="lupofy-logo-shadow" x="56.58" y="1.57" width="398.85" height="508.86" filterUnits="userSpaceOnUse">
 								<feOffset dx="0" dy="0"/>
 								<feGaussianBlur result="blur" stdDeviation="5"/>
 								<feFlood flood-color="#05f" flood-opacity=".25"/>
@@ -379,7 +424,7 @@ class Settings {
 								<feComposite in="SourceGraphic"/>
 							</filter>
 						</defs>
-						<path fill="url(#linear-gradient)" filter="url(#drop-shadow-1)" d="M455.42,112.51c0-28.39-10.83-56.79-32.53-78.45-43.33-43.33-113.61-43.33-156.93,0l-66.56,66.56-39.77,39.8-71.98,71.94c-1.44,1.44-2.82,2.88-4.13,4.39-.51.58-1.02,1.15-1.51,1.73-.74.83-1.44,1.7-2.12,2.53-.42.51-.83,1.06-1.22,1.57-.67.83-1.28,1.67-1.89,2.5-.83,1.12-1.63,2.27-2.43,3.46-1.42,2.09-2.74,4.26-3.97,6.47-.33.6-.67,1.2-1,1.8-.03.1-.1.16-.13.26-.1.19-.22.38-.32.61-.03.06-.06.1-.1.16-.03.1-.1.22-.16.32-.03.1-.1.22-.16.32-.61,1.15-1.19,2.31-1.73,3.49-.26.51-.51,1.06-.74,1.57-.26.61-.54,1.22-.8,1.83-.03.03-.03.1-.06.13-.19.42-.35.83-.51,1.25-.51,1.25-.96,2.44-1.44,3.69-.03.1-.1.22-.13.32l-.19.58c-.29.77-.54,1.51-.8,2.28-.26.77-.51,1.54-.74,2.28-.32,1.06-.64,2.15-.93,3.2-9.9,35.67-.8,75.5,27.21,103.51l81.82,81.82,34.1,34.07c42.59,42.59,111.62,42.59,154.24,0l32.59-32.59c42.59-42.59,42.59-111.65,0-154.24l-34.07-34.1,66.56-66.56c21.7-21.66,32.53-50.06,32.53-78.48ZM383.13,152.44l-65.95,65.95-39.8,39.77-12.88,12.88c-3.3,3.3-8.62,3.78-12.31.83-3.65-2.88-7.24-7.47-7.15-14.16.19-9.68,6.63-18.43,15.77-21.54,2.28-.78,4.88-1.3,7.85-1.35,4.63-.08,9.24-.86,13.37-2.95,6.62-3.35,14.73-9.73,15.82-21.28.7-7.15-1.86-14.32-6.73-19.58-3.69-3.94-9.33-8.14-17.5-9.97-9.42-2.11-19.26,0-27.56,4.97-7.44,4.45-18.04,12.05-28.17,23.65-18.97,21.76-25.06,52.43-13.56,78.9,6.25,14.29,17.69,28.27,38.39,35.57,0,0,35.41,13.49,73.84-26.79l32.21,32.21c22.84,22.84,22.84,59.87,0,82.71l-26.21,26.21c-22.84,22.84-59.87,22.84-82.71,0l-32.21-32.21-39.19-39.19-41.18-41.18c-20.35-21.02-20.13-54.58.64-75.34l70.95-70.92,39.77-39.8,65.95-65.95c21.69-21.7,56.85-21.7,78.55,0,10.83,10.86,16.25,25.06,16.25,39.26s-5.42,28.46-16.25,39.29Z"/>
+						<path fill="url(#lupofy-logo-gradient)" filter="url(#lupofy-logo-shadow)" d="M455.42,112.51c0-28.39-10.83-56.79-32.53-78.45-43.33-43.33-113.61-43.33-156.93,0l-66.56,66.56-39.77,39.8-71.98,71.94c-1.44,1.44-2.82,2.88-4.13,4.39-.51.58-1.02,1.15-1.51,1.73-.74.83-1.44,1.7-2.12,2.53-.42.51-.83,1.06-1.22,1.57-.67.83-1.28,1.67-1.89,2.5-.83,1.12-1.63,2.27-2.43,3.46-1.42,2.09-2.74,4.26-3.97,6.47-.33.6-.67,1.2-1,1.8-.03.1-.1.16-.13.26-.1.19-.22.38-.32.61-.03.06-.06.1-.1.16-.03.1-.1.22-.16.32-.03.1-.1.22-.16.32-.61,1.15-1.19,2.31-1.73,3.49-.26.51-.51,1.06-.74,1.57-.26.61-.54,1.22-.8,1.83-.03.03-.03.1-.06.13-.19.42-.35.83-.51,1.25-.51,1.25-.96,2.44-1.44,3.69-.03.1-.1.22-.13.32l-.19.58c-.29.77-.54,1.51-.8,2.28-.26.77-.51,1.54-.74,2.28-.32,1.06-.64,2.15-.93,3.2-9.9,35.67-.8,75.5,27.21,103.51l81.82,81.82,34.1,34.07c42.59,42.59,111.62,42.59,154.24,0l32.59-32.59c42.59-42.59,42.59-111.65,0-154.24l-34.07-34.1,66.56-66.56c21.7-21.66,32.53-50.06,32.53-78.48ZM383.13,152.44l-65.95,65.95-39.8,39.77-12.88,12.88c-3.3,3.3-8.62,3.78-12.31.83-3.65-2.88-7.24-7.47-7.15-14.16.19-9.68,6.63-18.43,15.77-21.54,2.28-.78,4.88-1.3,7.85-1.35,4.63-.08,9.24-.86,13.37-2.95,6.62-3.35,14.73-9.73,15.82-21.28.7-7.15-1.86-14.32-6.73-19.58-3.69-3.94-9.33-8.14-17.5-9.97-9.42-2.11-19.26,0-27.56,4.97-7.44,4.45-18.04,12.05-28.17,23.65-18.97,21.76-25.06,52.43-13.56,78.9,6.25,14.29,17.69,28.27,38.39,35.57,0,0,35.41,13.49,73.84-26.79l32.21,32.21c22.84,22.84,22.84,59.87,0,82.71l-26.21,26.21c-22.84,22.84-59.87,22.84-82.71,0l-32.21-32.21-39.19-39.19-41.18-41.18c-20.35-21.02-20.13-54.58.64-75.34l70.95-70.92,39.77-39.8,65.95-65.95c21.69-21.7,56.85-21.7,78.55,0,10.83,10.86,16.25,25.06,16.25,39.26s-5.42,28.46-16.25,39.29Z"/>
 					</svg>
 				</span>
 				<div class="lupofy-topbar__titles">
@@ -410,7 +455,7 @@ class Settings {
 						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
 						<?php esc_html_e( 'Sync data', 'lupofy' ); ?>
 					</a>
-					<a href="https://luf.to/wp-dashboard" target="_blank" rel="noopener noreferrer" class="lupofy-btn lupofy-btn--outline">
+					<a href="<?php echo esc_url( lupofy_get_app_base_url() . '/dashboard/links' ); ?>" target="_blank" rel="noopener noreferrer" class="lupofy-btn lupofy-btn--outline">
 						<?php esc_html_e( 'Open Lupofy', 'lupofy' ); ?>
 						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 					</a>
@@ -451,7 +496,7 @@ class Settings {
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
 						<?php esc_html_e( 'Connect to Lupofy', 'lupofy' ); ?>
 					</a>
-					<a href="https://luf.to/wp-signup" target="_blank" rel="noopener noreferrer" class="lupofy-hero__secondary-link">
+					<a href="<?php echo esc_url( lupofy_get_app_base_url() . '/register' ); ?>" target="_blank" rel="noopener noreferrer" class="lupofy-hero__secondary-link">
 						<?php esc_html_e( 'No account? Create one free', 'lupofy' ); ?> &rarr;
 					</a>
 				</div>
@@ -943,8 +988,8 @@ class Settings {
 
 						<h3 class="lupofy-card__title"><?php esc_html_e( 'Helpful Links', 'lupofy' ); ?></h3>
 						<ul class="lupofy-help-links">
-							<li><a href="https://luf.to/wp-dashboard" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Lupofy Dashboard', 'lupofy' ); ?> &nearr;</a></li>
-							<li><a href="https://docs.lupofy.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WordPress Plugin Guide', 'lupofy' ); ?> &nearr;</a></li>
+							<li><a href="<?php echo esc_url( lupofy_get_app_base_url() . '/dashboard/links' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Lupofy Dashboard', 'lupofy' ); ?> &nearr;</a></li>
+							<li><a href="https://docs.lupofy.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Lupofy Help Center', 'lupofy' ); ?> &nearr;</a></li>
 							<li><a href="https://lupofy.com/privacy" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'lupofy' ); ?> &nearr;</a></li>
 							<li><a href="https://lupofy.com/terms" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of Service', 'lupofy' ); ?> &nearr;</a></li>
 							<li><a href="https://lupofy.com/dashboard/support/tickets" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact Support', 'lupofy' ); ?> &nearr;</a></li>
