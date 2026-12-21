@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T07:04:18+00:00\n"
+"POT-Creation-Date: 2026-12-21T07:50:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lupofy\n"
@@ -50,7 +50,7 @@ msgid "Connect your Lupofy account to create branded short links and track click
 msgstr ""
 
 #: includes/class-admin-ui.php:189
-#: includes/class-admin-ui.php:616
+#: includes/class-admin-ui.php:621
 #: includes/class-settings.php:497
 #: src/editor/index.js:401
 msgid "Connect to Lupofy"
@@ -222,36 +222,36 @@ msgid_plural "Updated %d mins ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-ui.php:597
+#: includes/class-admin-ui.php:602
 msgid "Lupofy: top links this week"
 msgstr ""
 
-#: includes/class-admin-ui.php:612
+#: includes/class-admin-ui.php:617
 msgid "Connect your Lupofy account to see your top-performing short links each week."
 msgstr ""
 
-#: includes/class-admin-ui.php:647
+#: includes/class-admin-ui.php:652
 msgid "No Lupofy short links yet. Publish a post to automatically create your first branded link."
 msgstr ""
 
-#: includes/class-admin-ui.php:651
-#: includes/class-admin-ui.php:677
-#: includes/class-admin-ui.php:732
+#: includes/class-admin-ui.php:656
+#: includes/class-admin-ui.php:682
+#: includes/class-admin-ui.php:737
 #: lupofy.php:162
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-ui.php:652
-#: includes/class-admin-ui.php:678
-#: includes/class-admin-ui.php:733
+#: includes/class-admin-ui.php:657
+#: includes/class-admin-ui.php:683
+#: includes/class-admin-ui.php:738
 msgid "View all in Lupofy"
 msgstr ""
 
-#: includes/class-admin-ui.php:706
+#: includes/class-admin-ui.php:711
 msgid "Total clicks this week"
 msgstr ""
 
-#: includes/class-admin-ui.php:720
+#: includes/class-admin-ui.php:725
 msgid "(no title)"
 msgstr ""
 
@@ -526,7 +526,7 @@ msgid "Download PNG/SVG QR codes from the editor, plus lightweight shortcodes an
 msgstr ""
 
 #: includes/class-settings.php:536
-msgid "Privacy-first: Sends only post URL, title, site URL, site name, and post ID. Zero visitor data is collected."
+msgid "The plugin sends Lupofy your site URL and name, and each post's URL, title, ID, and alias. It never sends data about your visitors."
 msgstr ""
 
 #: includes/class-settings.php:578

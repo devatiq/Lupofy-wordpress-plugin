@@ -592,6 +592,11 @@ class Admin_UI {
 			return;
 		}
 
+		// No widget until the site is connected, so the Dashboard never shows a connect prompt.
+		if ( ! $this->auth->is_connected() ) {
+			return;
+		}
+
 		wp_add_dashboard_widget(
 			'lupofy_top_links_widget',
 			__( 'Lupofy: top links this week', 'lupofy' ),
