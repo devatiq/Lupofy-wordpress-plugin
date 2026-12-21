@@ -205,7 +205,7 @@ class Settings {
 		$settings = lupofy_get_settings();
 
 		if ( 'index.php' === $hook_suffix ) {
-			return ! empty( $settings['show_dashboard_widget'] ) && current_user_can( 'edit_posts' );
+			return ! empty( $settings['show_dashboard_widget'] ) && current_user_can( 'edit_posts' ) && $this->auth->is_connected();
 		}
 
 		if ( ! in_array( $hook_suffix, array( 'edit.php', 'post.php', 'post-new.php' ), true ) ) {
@@ -533,7 +533,7 @@ class Settings {
 
 				<p class="lupofy-hero__privacy">
 					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-					<?php esc_html_e( 'Privacy-first: Sends only post URL, title, site URL, site name, and post ID. Zero visitor data is collected.', 'lupofy' ); ?>
+					<?php esc_html_e( 'The plugin sends Lupofy your site URL and name, and each post\'s URL, title, ID, and alias. It never sends data about your visitors.', 'lupofy' ); ?>
 				</p>
 			</div>
 		</div>
