@@ -185,7 +185,7 @@ class Admin_UI {
 
 		if ( ! $is_connected ) {
 			echo '<div class="lupofy-editor-notice lupofy-editor-notice--info">';
-			echo '<p style="margin:0 0 8px;">' . esc_html__( 'Connect your Lupofy account to create branded short links and track clicks.', 'lupofy' ) . '</p>';
+			echo '<p class="lupofy-mb-8">' . esc_html__( 'Connect your Lupofy account to create branded short links and track clicks.', 'lupofy' ) . '</p>';
 			echo '<a href="' . esc_url( $settings_url ) . '" class="button button-primary">' . esc_html__( 'Connect to Lupofy', 'lupofy' ) . '</a>';
 			echo '</div></div>';
 			return;
@@ -292,24 +292,24 @@ class Admin_UI {
 				?>
 			</div>
 			<div>
-				<label for="lupofy_custom_alias_input" style="display:block;font-weight:600;margin-bottom:4px;">
+				<label for="lupofy_custom_alias_input" class="lupofy-block-label">
 					<?php esc_html_e( 'Custom alias (optional)', 'lupofy' ); ?>
 				</label>
-				<input type="text" id="lupofy_custom_alias_input" name="lupofy_custom_alias" value="<?php echo esc_attr( $custom_alias ); ?>" placeholder="<?php esc_attr_e( 'e.g. spring-guide', 'lupofy' ); ?>" style="width:100%;" />
+				<input type="text" id="lupofy_custom_alias_input" name="lupofy_custom_alias" value="<?php echo esc_attr( $custom_alias ); ?>" placeholder="<?php esc_attr_e( 'e.g. spring-guide', 'lupofy' ); ?>" class="widefat" />
 			</div>
 			<?php
 		} else {
 			$suggested_alias = $this->publish->get_suggested_alias( $post );
 			$prefill_alias   = '' !== $custom_alias ? $custom_alias : $suggested_alias;
 			?>
-			<p style="margin:0;color:#64748b;">
+			<p class="lupofy-m-0 lupofy-muted">
 				<?php esc_html_e( 'This published post does not have a Lupofy short link yet.', 'lupofy' ); ?>
 			</p>
 			<div>
-				<label for="lupofy_custom_alias_input" style="display:block;font-weight:600;margin-bottom:4px;">
+				<label for="lupofy_custom_alias_input" class="lupofy-block-label">
 					<?php esc_html_e( 'Custom alias (optional)', 'lupofy' ); ?>
 				</label>
-				<input type="text" id="lupofy_custom_alias_input" name="lupofy_custom_alias" value="<?php echo esc_attr( $prefill_alias ); ?>" data-suggested-alias="<?php echo esc_attr( $suggested_alias ); ?>" placeholder="<?php esc_attr_e( 'Leave blank to auto-generate', 'lupofy' ); ?>" style="width:100%;" />
+				<input type="text" id="lupofy_custom_alias_input" name="lupofy_custom_alias" value="<?php echo esc_attr( $prefill_alias ); ?>" data-suggested-alias="<?php echo esc_attr( $suggested_alias ); ?>" placeholder="<?php esc_attr_e( 'Leave blank to auto-generate', 'lupofy' ); ?>" class="widefat" />
 			</div>
 			<div>
 				<button type="button" class="button button-primary" data-lupofy-action="create" data-default-label="<?php esc_attr_e( 'Create short link', 'lupofy' ); ?>">
@@ -608,7 +608,7 @@ class Admin_UI {
 		if ( ! $this->auth->is_connected() ) {
 			?>
 			<div class="lupofy-widget-empty">
-				<p style="margin:0 0 12px;">
+				<p class="lupofy-mb-12">
 					<?php esc_html_e( 'Connect your Lupofy account to see your top-performing short links each week.', 'lupofy' ); ?>
 				</p>
 				<?php if ( current_user_can( 'manage_options' ) ) : ?>
@@ -643,13 +643,13 @@ class Admin_UI {
 		if ( empty( $post_ids ) ) {
 			?>
 			<div class="lupofy-widget-empty">
-				<p style="margin:0;">
+				<p class="lupofy-m-0">
 					<?php esc_html_e( 'No Lupofy short links yet. Publish a post to automatically create your first branded link.', 'lupofy' ); ?>
 				</p>
 			</div>
 			<div class="lupofy-widget-footer">
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=lupofy' ) ); ?>"><?php esc_html_e( 'Settings', 'lupofy' ); ?></a>
-				<a href="https://luf.to/wp-dashboard" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
+				<a href="<?php echo esc_url( lupofy_get_app_base_url() . '/dashboard/links' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
 			</div>
 			<?php
 			return;
@@ -671,11 +671,11 @@ class Admin_UI {
 		if ( is_wp_error( $stats ) ) {
 			?>
 			<div class="lupofy-widget-empty">
-				<p style="margin:0;"><?php echo esc_html( $stats->get_error_message() ); ?></p>
+				<p class="lupofy-m-0"><?php echo esc_html( $stats->get_error_message() ); ?></p>
 			</div>
 			<div class="lupofy-widget-footer">
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=lupofy' ) ); ?>"><?php esc_html_e( 'Settings', 'lupofy' ); ?></a>
-				<a href="https://luf.to/wp-dashboard" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
+				<a href="<?php echo esc_url( lupofy_get_app_base_url() . '/dashboard/links' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
 			</div>
 			<?php
 			return;
@@ -730,7 +730,7 @@ class Admin_UI {
 
 		<div class="lupofy-widget-footer">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=lupofy' ) ); ?>"><?php esc_html_e( 'Settings', 'lupofy' ); ?></a>
-			<a href="https://luf.to/wp-dashboard" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
+			<a href="<?php echo esc_url( lupofy_get_app_base_url() . '/dashboard/links' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View all in Lupofy', 'lupofy' ); ?> &nearr;</a>
 		</div>
 		<?php
 	}

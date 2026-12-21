@@ -2,7 +2,7 @@
 /**
  * Lupofy REST API client.
  *
- * All outbound requests to lupofy.com/api/v1 live here and use wp_remote_* with a 10-second timeout.
+ * All outbound requests to lupofy.com/api/v1 live here and use wp_remote_* (5-second timeout for reads, 10 for writes).
  *
  * @package Lupofy
  */
@@ -24,6 +24,13 @@ class API {
 	 * @var int
 	 */
 	const TIMEOUT = 10;
+
+	/**
+	 * HTTP timeout in seconds for read (GET) requests.
+	 *
+	 * @var int
+	 */
+	const READ_TIMEOUT = 5;
 
 	/**
 	 * Auth service.
@@ -695,7 +702,7 @@ class API {
 	}
 
 	/**
-	 * Perform the actual wp_remote_* HTTP call with a strict 10-second timeout.
+	 * Perform the actual wp_remote_* HTTP call with a short timeout.
 	 *
 	 * @param string                    $method       HTTP verb.
 	 * @param string                    $endpoint     Relative endpoint path.
@@ -712,8 +719,11 @@ class API {
 			$headers['Authorization'] = 'Bearer ' . $access_token;
 		}
 
+		$verb = strtoupper( $method );
+
+		// Read requests often run while an admin screen renders, so they get a shorter timeout.
 		$args = array(
-			'timeout' => self::TIMEOUT,
+			'timeout' => 'GET' === $verb ? self::READ_TIMEOUT : self::TIMEOUT,
 			'headers' => $headers,
 		);
 
@@ -721,7 +731,6 @@ class API {
 			$args['body'] = wp_json_encode( $body );
 		}
 
-		$verb = strtoupper( $method );
 		if ( 'GET' === $verb ) {
 			return wp_remote_get( $url, $args );
 		}

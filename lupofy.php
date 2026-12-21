@@ -186,6 +186,7 @@ register_activation_hook( __FILE__, 'lupofy_activate' );
 function lupofy_deactivate() {
 	wp_clear_scheduled_hook( 'lupofy_create_post_link' );
 	wp_clear_scheduled_hook( 'lupofy_update_post_destination' );
+	wp_clear_scheduled_hook( 'lupofy_fetch_post_qr' );
 }
 register_deactivation_hook( __FILE__, 'lupofy_deactivate' );
 

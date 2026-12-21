@@ -523,6 +523,7 @@ class Publish {
 
 		delete_post_meta( $post_id, '_lupofy_error' );
 		delete_post_meta( $post_id, '_lupofy_custom_alias' );
+		delete_post_meta( $post_id, Shortcode::QR_META_KEY );
 
 		return array(
 			'id'            => $link_id,
@@ -857,6 +858,8 @@ class Publish {
 		}
 		update_post_meta( $post_id, '_lupofy_alias', ! empty( $updated['alias'] ) ? sanitize_text_field( (string) $updated['alias'] ) : $alias );
 		delete_post_meta( $post_id, '_lupofy_error' );
+		// The short URL changed, so the stored QR code is stale.
+		delete_post_meta( $post_id, Shortcode::QR_META_KEY );
 
 		return $this->rest_get_post_link( $request );
 	}

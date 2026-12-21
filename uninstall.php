@@ -45,8 +45,9 @@ function lupofy_uninstall_site() {
 		wp_remote_post(
 			$lupofy_api_base . '/oauth/revoke',
 			array(
-				'timeout' => 10,
-				'headers' => $lupofy_headers,
+				'timeout'  => 5,
+				'blocking' => false,
+				'headers'  => $lupofy_headers,
 				'body'    => wp_json_encode( $lupofy_body ),
 			)
 		);
@@ -54,6 +55,7 @@ function lupofy_uninstall_site() {
 
 	wp_clear_scheduled_hook( 'lupofy_create_post_link' );
 	wp_clear_scheduled_hook( 'lupofy_update_post_destination' );
+	wp_clear_scheduled_hook( 'lupofy_fetch_post_qr' );
 
 	delete_option( 'lupofy_auth' );
 	delete_option( 'lupofy_settings' );
@@ -83,6 +85,9 @@ function lupofy_uninstall_site() {
 			)
 		);
 	}
+
+	// Stored QR images are a cache and can be fetched again, so always remove them.
+	delete_post_meta_by_key( '_lupofy_qr_image' );
 
 	if ( is_array( $lupofy_settings ) && ! empty( $lupofy_settings['delete_data_on_uninstall'] ) ) {
 		$lupofy_meta_keys = array(
