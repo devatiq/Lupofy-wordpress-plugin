@@ -283,7 +283,7 @@ class Publish {
 	}
 
 	/**
-	 * Lengthen a short slug by appending a short, slugified site name (e.g. "blog-devatiq").
+	 * Lengthen a short slug by appending a short, slugified site name (e.g. "blog-yoursite").
 	 *
 	 * @param string $slug       Original short slug.
 	 * @param int    $min_length Minimum required alias length.

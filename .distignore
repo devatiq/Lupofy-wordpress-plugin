@@ -9,4 +9,6 @@ phpcs.xml.dist
 composer.json
 composer.lock
 README.md
+bin/
+package-lock.json
 *.zip

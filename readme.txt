@@ -78,7 +78,7 @@ Yes. Add and verify a custom domain in your Lupofy workspace, then select it on 
 
 = Why does a short page like "blog" get a longer alias on luf.to? =
 
-Aliases on luf.to need at least 5 characters. If a post slug is shorter than that, Lupofy appends a short slugified site name, for example `blog` becomes `blog-devatiq`. Custom domains keep the original slug, even when it is shorter than 5 characters.
+Aliases on luf.to need at least 5 characters. If a post slug is shorter than that, Lupofy appends a short slugified site name, for example `blog` becomes `blog-yoursite`. Custom domains keep the original slug, even when it is shorter than 5 characters.
 
 = What happens to links if I uninstall? =
 
